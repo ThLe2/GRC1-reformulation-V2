@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice — La reformulation | TMK Performances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#eef7f2;padding:2rem;min-height:100vh}
+.page{background:#f4faf7;border-radius:16px;border:0.5px solid #c8dfd2;padding:1.75rem 2rem;font-family:system-ui,sans-serif;max-width:860px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.logo-row{display:flex;align-items:center;gap:8px}
+.header-tag{background:white;border:0.5px solid #c8dfd2;border-radius:20px;padding:3px 12px;font-size:12px;color:#5a7a6a}
+
+.consigne{background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:1rem 1.25rem;margin-bottom:1.5rem}
+.consigne-title{font-size:13px;font-weight:500;color:#2c7a50;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.consigne-text{font-size:13px;color:#555;line-height:1.6;margin-bottom:10px}
+.exemple-band{background:#e8f4ee;border-radius:8px;padding:9px 13px;margin-bottom:10px;font-size:13px;color:#2c7a50;display:flex;align-items:center;gap:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.step{background:#f4faf7;border:0.5px solid #c8dfd2;border-radius:8px;padding:8px 10px;font-size:12px;color:#2c2c2a;line-height:1.5}
+.step-num{font-weight:500;margin-bottom:3px}
+.step-num.g{color:#2c7a50}
+.step-num.p{color:#7a3b8c}
+.step-num.b{color:#5a7a6a}
+.note-purple{background:#ede9fe;border-radius:8px;padding:8px 12px;font-size:12px;color:#6c3bb5;display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+
+.progress-bar-wrap{margin-bottom:1.25rem}
+.progress-label{font-size:12px;color:#5a7a6a;margin-bottom:5px}
+.progress-track{background:#e0ede8;border-radius:4px;height:6px;overflow:hidden}
+.progress-fill{background:#4a9a72;height:6px;border-radius:4px;transition:width .4s}
+.progress-dots{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pdot{display:flex;align-items:center;gap:5px;font-size:12px;color:#888}
+.pdot-circle{width:10px;height:10px;border-radius:50%;background:#e0ede8;transition:background .3s}
+.pdot-circle.active{background:#4a9a72}
+.pdot-circle.corrected{background:#7a3b8c}
+
+.phrase-block{background:white;border-radius:14px;border:0.5px solid #c8dfd2;margin-bottom:1.25rem;overflow:hidden;transition:border-color .2s}
+.phrase-block.has-answer{border-color:#b8d8c8}
+.phrase-block.is-corrected{border-color:#c8b8e8}
+
+.phrase-header{padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:0.5px solid #eef4f0}
+.phrase-num-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0}
+.n1{background:#e8f4ee;color:#2c7a50}
+.n2{background:#ede9fe;color:#6c3bb5}
+.n3{background:#fff4e0;color:#7a5a00}
+.n4{background:#fde8f4;color:#8b3a6c}
+.n5{background:#e6f3fb;color:#1a5a8c}
+.phrase-header-label{font-size:13px;font-weight:500;color:#2c2c2a}
+.phrase-tag{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.phrase-tag.todo{background:#f4faf7;color:#5a7a6a;border:0.5px solid #c8dfd2}
+.phrase-tag.done{background:#e8f4ee;color:#2c7a50;border:0.5px solid #b8d8c8}
+.phrase-tag.corrected{background:#ede9fe;color:#6c3bb5;border:0.5px solid #c8b8e8}
+
+.phrase-body{padding:14px 16px}
+.speech-bubble{border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13px;line-height:1.7;color:#2c2c2a;position:relative;border:0.5px solid}
+.speech-bubble.c1{background:#f0faf5;border-color:#b8d8c8;border-left:3px solid #4a9a72}
+.speech-bubble.c2{background:#f5f0ff;border-color:#c8b8e8;border-left:3px solid #7a3b8c}
+.speech-bubble.c3{background:#fffbf0;border-color:#e8d898;border-left:3px solid #e6a817}
+.speech-bubble.c4{background:#fff0f7;border-color:#e8b8d4;border-left:3px solid #c45a8c}
+.speech-bubble.c5{background:#f0f6ff;border-color:#b8cce8;border-left:3px solid #3a7abf}
+.speech-tag{font-size:11px;font-weight:500;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.speech-tag.c1{color:#2c7a50}
+.speech-tag.c2{color:#6c3bb5}
+.speech-tag.c3{color:#7a5a00}
+.speech-tag.c4{color:#8b3a6c}
+.speech-tag.c5{color:#1a5a8c}
+
+.input-label{font-size:12px;font-weight:500;color:#5a7a6a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.starter{font-size:12px;color:#4a9a72;background:#e8f4ee;border-radius:6px;padding:3px 10px;font-weight:500}
+.answer-wrap{position:relative}
+textarea.answer{width:100%;border:1px solid #c8dfd2;border-radius:8px;padding:10px 12px;font-size:13px;font-family:system-ui,sans-serif;color:#2c2c2a;background:#f9fdfa;outline:none;transition:border-color .2s,background .2s;resize:vertical;line-height:1.6;min-height:72px}
+textarea.answer:focus{border-color:#4a9a72;background:white}
+textarea.answer.filled{border-color:#b8d8c8;background:#f0faf5}
+
+.phrase-footer{padding:10px 16px;border-top:0.5px solid #eef4f0;display:flex;justify-content:flex-end}
+.btn-corrige{background:#7a3b8c;color:white;border:none;border-radius:8px;padding:7px 16px;font-size:13px;font-weight:500;cursor:pointer;transition:opacity .2s,background .2s}
+.btn-corrige:hover{background:#6a2f7a}
+
+.corrige-block{background:#f4f0fd;border-radius:10px;border:0.5px solid #c8b8e8;padding:12px 14px;margin-top:12px;display:none}
+.corrige-block.show{display:block}
+.corrige-block-title{font-size:12px;font-weight:500;color:#6c3bb5;margin-bottom:10px;display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em}
+.corrige-section-label{font-size:11.5px;font-weight:500;color:#7a3b8c;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.corrige-text{font-size:13px;color:#3a2a5a;line-height:1.65;background:white;border-radius:8px;padding:9px 12px;border:0.5px solid #d8c8f0;margin-bottom:8px}
+.user-answer-display{font-size:13px;color:#2c7a50;line-height:1.65;background:#f0faf5;border-radius:8px;padding:9px 12px;border:0.5px solid #b8d8c8;margin-bottom:8px;font-style:italic}
+.user-answer-display::before{content:"Votre réponse : ";font-size:11px;font-weight:500;color:#5a7a6a;font-style:normal;display:block;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+.corrige-tip{font-size:12px;color:#7a3b8c;background:#ede9fe;border-radius:8px;padding:8px 12px;line-height:1.55;display:flex;gap:6px;align-items:flex-start}
+
+@media(max-width:600px){.steps{grid-template-columns:1fr}.progress-dots{gap:8px}}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="top">
+    <div class="logo-row"><img src="data:image/png;base64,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" alt="TMK Performances" style="height:36px;width:auto"></div>
+    <span class="header-tag">GRC Jour n°1</span>
+  </div>
+
+  <div class="consigne">
+    <div class="consigne-title">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#4a9a72" stroke-width="1.3"/><path d="M8 7v5" stroke="#4a9a72" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#4a9a72"/></svg>
+      Consigne &amp; mode d'emploi
+    </div>
+    <div class="consigne-text">Reformulez les phrases suivantes pour montrer à votre interlocuteur que vous l'avez compris.</div>
+    <div class="exemple-band">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="#2c7a50" stroke-width="1.2"/><path d="M4 7l2 2 4-4" stroke="#2c7a50" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><strong>Exemple de formulation :</strong> "Vous me dites que…" / "Si je vous comprends bien…" / "Autrement dit…"</span>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num g">1. Lisez attentivement</div>Identifiez l'essentiel du message : le contexte, le problème et l'émotion de l'interlocuteur.</div>
+      <div class="step"><div class="step-num p">2. Reformulez</div>Rédigez une reformulation qui prouve que vous avez compris, sans juger ni interpréter.</div>
+      <div class="step"><div class="step-num b">3. Corrigé progressif</div>Le corrigé de chaque phrase se débloque dès que vous avez répondu — indépendamment des autres.</div>
+    </div>
+    <div class="note-purple">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="8" cy="8" r="7" stroke="#7a3b8c" stroke-width="1.3"/><path d="M8 7v5" stroke="#7a3b8c" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#7a3b8c"/></svg>
+      Le copier-coller est désactivé dans les champs de réponse. Plusieurs reformulations correctes sont possibles — l'important est de restituer fidèlement le sens sans ajouter d'interprétation.
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-label" id="prog-label">0 / 5 corrigés consultés</div>
+    <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-dots" id="prog-dots"></div>
+  </div>
+
+  <div id="phrases-container"></div>
+
+</div>
+
+<script>
+const data = [
+  {
+    color: 'c1',
+    num: 'n1',
+    label: 'La Sécurité sociale',
+    speech: `"Bonjour, je vous appelle car vous deviez me verser des indemnités journalières à la suite de mon arrêt maladie de 15 jours. La sécurité sociale ne m'a encore rien versé. Pourtant, j'ai déclaré mon arrêt maladie. J'ai juste dépassé le délai de 2 jours imposé par la loi car je n'avais personne pour aller le déposer à la caisse."`,
+    corrige: `"Si je vous comprends bien, vous avez bien déclaré votre arrêt maladie de 15 jours, mais vous avez dépassé le délai réglementaire de 2 jours en raison d'une contrainte personnelle, et vous n'avez toujours pas reçu vos indemnités journalières. C'est bien cela ?"`,
+    elements: `<strong style="color:#6c3bb5">Faits repris</strong> : arrêt de 15 jours, déclaration effectuée, dépassement du délai de 2 jours, absence de versement.<br><br><strong style="color:#6c3bb5">Cause mentionnée</strong> : la contrainte pratique (pas de personne disponible) est intégrée pour montrer qu'on a bien écouté le contexte.<br><br><strong style="color:#6c3bb5">Question de vérification</strong> : "C'est bien cela ?" — indispensable pour valider sa compréhension avec le client.`,
+    tip: `La reformulation ne juge pas le dépassement de délai. Elle restitue les faits tels qu'exprimés, y compris la raison invoquée. Reformuler, c'est écouter sans filtrer.`
+  },
+  {
+    color: 'c2',
+    num: 'n2',
+    label: 'La gouttière décrocheée',
+    speech: `"Bonjour, je vous appelle car à la suite des travaux de façade faits chez moi il y a 3 mois, la gouttière posée est en train de se décrocher et la pluie coule donc abondamment sur les murs. Il me faut une réparation très rapidement !"`,
+    corrige: `"Vous m'appelez pour me signaler qu'à la suite de travaux réalisés il y a 3 mois, la gouttière installée se décroche et provoque des infiltrations d'eau sur vos murs. Vous souhaitez une intervention urgente. Est-ce bien cela ?"`,
+    elements: `<strong style="color:#6c3bb5">Lien de causalité</strong> : relier la gouttière aux travaux de façade montre qu'on a compris la responsabilité impliquée.<br><br><strong style="color:#6c3bb5">Conséquence identifiée</strong> : l'eau qui coule sur les murs — reprendre l'impact concret prouve l'écoute active.<br><br><strong style="color:#6c3bb5">Urgence intégrée</strong> : "vous souhaitez une intervention urgente" — ne pas minimiser ni ignorer l'urgence exprimée.`,
+    tip: `Le client exprime une urgence et une frustration. La reformulation doit restituer cette urgence, sans la dépasser ni la réduire. Neutre mais précise.`
+  },
+  {
+    color: 'c3',
+    num: 'n3',
+    label: "L'option téléphonique",
+    speech: `"Bonjour, je vous appelle car j'ai souscrit un contrat téléphonique il y a tout juste un an. À ce moment-là, on m'a offert une option qui est devenue payante au bout d'un an sans que je ne m'en rende compte. C'est une honte, je veux un dédommagement !"`,
+    corrige: `"Si je comprends bien votre situation, lors de la souscription de votre contrat il y a un an, une option vous a été proposée gratuitement, mais elle est devenue payante automatiquement après un an, à votre insu. Vous vous sentez lésé et souhaitez être dédommagé. C'est bien ce que vous me dites ?"`,
+    elements: `<strong style="color:#6c3bb5">Chronologie restituée</strong> : souscription il y a un an, option offerte puis devenue payante — la reformulation reprend le fil du récit.<br><br><strong style="color:#6c3bb5">Émotion reconnue</strong> : "vous vous sentez lésé" — reformuler l'émotion sans adopter le ton agressif du client.<br><br><strong style="color:#6c3bb5">Demande identifiée</strong> : le dédommagement est clairement repris sans être ni accepté ni refusé à ce stade.`,
+    tip: `Face à un client en colère, reformuler calmement ses propos a un effet désamorçant. On ne valide pas sa colère, on valide sa situation. Ce sont deux choses très différentes.`
+  },
+  {
+    color: 'c4',
+    num: 'n4',
+    label: 'Les exercices à retravailler',
+    speech: `"Il faut absolument que vous retravailliez vos exercices, car ce n'est pas satisfaisant."`,
+    corrige: `"Vous me dites que mes exercices ne sont pas à la hauteur de ce qui est attendu et que je dois les reprendre. C'est bien ce que vous souhaitez me faire comprendre ?"`,
+    elements: `<strong style="color:#6c3bb5">Neutralité du ton</strong> : on reformule sans se défendre ni surenchérir sur le jugement.<br><br><strong style="color:#6c3bb5">Message central repris</strong> : le travail est insuffisant et doit être refait — c'est l'essentiel du message.<br><br><strong style="color:#6c3bb5">Invitation à confirmer</strong> : la question finale ouvre un dialogue plutôt qu'une fermeture.`,
+    tip: `Reformuler un feedback difficile montre de la maturité professionnelle. On ne cherche pas à contester, on cherche à s'assurer d'avoir bien compris ce qu'on doit améliorer.`
+  },
+  {
+    color: 'c5',
+    num: 'n5',
+    label: 'Le responsable qui charge',
+    speech: `"Je suis certaine que mon responsable ne m'apprécie pas, car il me donne plus de travail qu'à mes collègues !"`,
+    corrige: `"Si je vous comprends bien, vous avez le sentiment que votre responsable vous confie davantage de travail qu'à vos collègues, ce qui vous amène à penser qu'il ne vous apprécie pas. C'est bien ce que vous ressentez ?"`,
+    elements: `<strong style="color:#6c3bb5">Distinction fait / interprétation</strong> : la charge de travail est un fait ; le sentiment de ne pas être apprécié est une interprétation — la reformulation distingue les deux.<br><br><strong style="color:#6c3bb5">Formulation au conditionnel</strong> : "vous avez le sentiment que…" — on ne valide pas l'interprétation, on la restitue.<br><br><strong style="color:#6c3bb5">Empathie sans jugement</strong> : on reconnaît le ressenti sans prendre parti ni cautionner la conclusion.`,
+    tip: `Reformuler une interprétation émotionnelle est délicat : il faut restituer le ressenti sans l'amplifier ni le valider comme un fait. "Vous avez le sentiment que…" est une formulation clé pour rester neutre.`
+  }
+];
+
+const filled = {};
+const corrected = {};
+data.forEach((_, i) => { filled[i] = false; corrected[i] = false; });
+
+function build(){
+  const container = document.getElementById('phrases-container');
+  const dotsEl = document.getElementById('prog-dots');
+
+  data.forEach((p, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'pdot';
+    dot.innerHTML = `<div class="pdot-circle" id="pd${i}"></div>Phrase ${i+1}`;
+    dotsEl.appendChild(dot);
+
+    const block = document.createElement('div');
+    block.className = 'phrase-block';
+    block.id = 'block'+i;
+    block.innerHTML = `
+      <div class="phrase-header">
+        <div class="phrase-num-badge ${p.num}">${i+1}</div>
+        <div class="phrase-header-label">Phrase ${i+1} — ${p.label}</div>
+        <span class="phrase-tag todo" id="tag${i}">À reformuler</span>
+      </div>
+      <div class="phrase-body">
+        <div class="speech-bubble ${p.color}">
+          <div class="speech-tag ${p.color}">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="display:inline;vertical-align:middle;margin-right:3px"><path d="M2 3h8v5a1 1 0 01-1 1H5L2 11V3z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+            Message reçu
+          </div>
+          ${p.speech}
+        </div>
+        <div class="input-label">
+          Votre reformulation
+          <span class="starter">Vous me dites que…</span>
+        </div>
+        <div class="answer-wrap">
+          <textarea class="answer" id="ans${i}" placeholder="Reformulez ici en montrant que vous avez compris…" oninput="onInput(${i})" rows="3"></textarea>
+        </div>
+        <div class="corrige-block" id="cor${i}">
+          <div class="corrige-block-title">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7l3.5 3.5 6.5-6.5" stroke="#6c3bb5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Corrigé — exemple de reformulation
+          </div>
+          <div class="user-answer-display" id="user-display${i}"></div>
+          <div class="corrige-section-label">Exemple de reformulation</div>
+          <div class="corrige-text">${p.corrige}</div>
+          <div class="corrige-section-label" style="margin-top:10px">Points clés à retenir</div>
+          <div class="corrige-text">${p.elements}</div>
+          <div class="corrige-tip">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style="flex-shrink:0;margin-top:1px"><circle cx="7" cy="7" r="6" stroke="#7a3b8c" stroke-width="1.2"/><path d="M7 6.5v4" stroke="#7a3b8c" stroke-width="1.2" stroke-linecap="round"/><circle cx="7" cy="4.5" r=".8" fill="#7a3b8c"/></svg>
+            ${p.tip}
+          </div>
+        </div>
+      </div>
+      <div class="phrase-footer">
+        <button class="btn-corrige" id="btn${i}" onclick="showCorrige(${i})" style="opacity:0.4;cursor:not-allowed" title="Rédigez votre reformulation pour débloquer le corrigé">Voir le corrigé</button>
+      </div>`;
+    container.appendChild(block);
+  });
+}
+
+function onInput(i){
+  const val = document.getElementById('ans'+i).value.trim();
+  filled[i] = val.length > 0;
+  const btn = document.getElementById('btn'+i);
+  const ta = document.getElementById('ans'+i);
+  if(filled[i]){
+    btn.style.opacity='1'; btn.style.cursor='pointer'; btn.title='';
+    ta.className='answer filled';
+    document.getElementById('block'+i).className='phrase-block has-answer';
+    document.getElementById('tag'+i).textContent='Réponse rédigée';
+    document.getElementById('tag'+i).className='phrase-tag done';
+  } else {
+    btn.style.opacity='0.4'; btn.style.cursor='not-allowed';
+    btn.title='Rédigez votre reformulation pour débloquer le corrigé';
+    ta.className='answer';
+    document.getElementById('block'+i).className='phrase-block';
+    document.getElementById('tag'+i).textContent='À reformuler';
+    document.getElementById('tag'+i).className='phrase-tag todo';
+  }
+  updateProgress();
+}
+
+function showCorrige(i){
+  if(!filled[i]) return;
+  const userVal = document.getElementById('ans'+i).value.trim();
+  document.getElementById('user-display'+i).textContent = userVal;
+  document.getElementById('cor'+i).classList.add('show');
+  corrected[i] = true;
+  document.getElementById('tag'+i).textContent='Corrigé consulté';
+  document.getElementById('tag'+i).className='phrase-tag corrected';
+  document.getElementById('block'+i).className='phrase-block is-corrected';
+  const btn = document.getElementById('btn'+i);
+  btn.textContent='Corrigé affiché'; btn.style.opacity='0.5'; btn.style.cursor='default'; btn.onclick=null;
+  updateProgress();
+  document.getElementById('cor'+i).scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function updateProgress(){
+  const done = data.filter((_,i) => corrected[i]).length;
+  document.getElementById('prog-label').textContent = done+' / '+data.length+' corrigés consultés';
+  document.getElementById('prog-fill').style.width = Math.round(done/data.length*100)+'%';
+  data.forEach((_,i) => {
+    const pd = document.getElementById('pd'+i);
+    if(corrected[i]) pd.className='pdot-circle corrected';
+    else if(filled[i]) pd.className='pdot-circle active';
+    else pd.className='pdot-circle';
+  });
+}
+
+function blockPaste(e){ e.preventDefault(); showPasteWarning(e.target); }
+function showPasteWarning(ta){
+  let warn = ta.parentElement.querySelector('.paste-warn');
+  if(!warn){
+    warn = document.createElement('div');
+    warn.className = 'paste-warn';
+    warn.style.cssText = 'font-size:11.5px;color:#8b1a1a;background:#fff0f0;border:0.5px solid #f5b8b8;border-radius:6px;padding:5px 10px;margin-top:5px;display:flex;align-items:center;gap:5px;line-height:1.4';
+    warn.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M6 1L1 11h10L6 1z" stroke="#8b1a1a" stroke-width="1.2" stroke-linejoin="round"/><path d="M6 5v3" stroke="#8b1a1a" stroke-width="1.2" stroke-linecap="round"/><circle cx="6" cy="9.5" r=".6" fill="#8b1a1a"/></svg> Le copier-coller est désactivé — rédigez votre reformulation avec vos propres mots.';
+    ta.parentElement.appendChild(warn);
+  }
+  warn.style.display='flex';
+  clearTimeout(warn._timer);
+  warn._timer = setTimeout(() => { warn.style.display='none'; }, 3500);
+}
+function initAntiPaste(){
+  document.querySelectorAll('textarea.answer').forEach(ta => {
+    ta.addEventListener('paste', blockPaste);
+    ta.addEventListener('drop', e => { e.preventDefault(); showPasteWarning(ta); });
+    ta.addEventListener('keydown', e => {
+      if((e.ctrlKey||e.metaKey)&&(e.key==='v'||e.key==='V')){ e.preventDefault(); showPasteWarning(ta); }
+    });
+  });
+}
+
+build();
+updateProgress();
+initAntiPaste();
+</script>
+</body>
+</html>
